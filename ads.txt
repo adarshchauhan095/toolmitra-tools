@@ -1,2 +1,3 @@
-# AdSense approval ke baad yahan apni line lagayein:
+# ToolMitra ads.txt — AdSense approval ke baad neeche wali line me apna asli publisher ID daalein
+# (ca-pub-XXXX ka sirf pub-XXXX hissa), phir # hata dein. Abhi koi ID nahi hai.
 # google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
