@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toolmitra.pages.dev/sitemap.xml
