@@ -1,6 +1,6 @@
 {
-  "name": "ToolMitra — Free Tools",
-  "short_name": "ToolMitra",
+  "name": "AllFreeTools — Free Tools",
+  "short_name": "AllFreeTools",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -1,4 +1,4 @@
-// ToolMitra tool logic. All processing in browser; files never uploaded.
+// AllFreeTools tool logic. All processing in browser; files never uploaded.
 (function(){
 "use strict";
 function $(id){return document.getElementById(id)}
@@ -241,7 +241,7 @@ tools["compress-pdf"]=async function(){
  var f=$("file").files[0]; if(!checkFile(f,["application/pdf",".pdf"],25))return;
  try{out("⏳ Compressing…");var lib=await pdfLib();
   var doc=await lib.PDFDocument.load(await f.arrayBuffer());
-  doc.setTitle("");doc.setAuthor("");doc.setProducer("ToolMitra");
+  doc.setTitle("");doc.setAuthor("");doc.setProducer("AllFreeTools");
   var bytes=await doc.save({useObjectStreams:true});
   showDownload(new Blob([bytes],{type:"application/pdf"}),"compressed.pdf");
   var r=$("result");r.innerHTML+="<br><small>Original: "+TM.fmt(f.size/1024)+" KB. Note: image-heavy PDF me zyada farak nahi padta.</small>";
@@ -297,7 +297,7 @@ tools["gst-invoice-generator"]=function(){
  "<tr><td>CGST ("+(rate/2)+"%)</td><td>₹"+TM.fmt(gst/2)+"</td></tr>"+
  "<tr><td>SGST ("+(rate/2)+"%)</td><td>₹"+TM.fmt(gst/2)+"</td></tr>"+
  "<tr><th>Total</th><th>₹"+TM.fmt(amt+gst)+"</th></tr></table>"+
- "<p><small>Generated with ToolMitra. Roz invoice ke liye BillBook AI app dekhein.</small></p>");
+ "<p><small>Generated with AllFreeTools. Roz invoice ke liye BillBook AI app dekhein.</small></p>");
  out('<span class="success">✓ Invoice print window me khul gaya. Wahan se PDF save kar lein.</span>');
 };
 tools["rent-receipt-generator-hra"]=function(){
@@ -600,7 +600,7 @@ tools["image-watermark"]=async function(){
 
 async function tmImg(){var f=$("file").files[0];if(!checkFile(f,["image/jpeg","image/png","image/webp",".jpg",".jpeg",".png",".webp"],10))return null;return await imgFromFile(f)}
 function tmCanvas(w,h){var c=document.createElement("canvas");c.width=w;c.height=h;return c}
-var img=await tmImg();if(!img)return;var c=tmCanvas(img.naturalWidth,img.naturalHeight),x=c.getContext("2d");x.drawImage(img,0,0);var size=Math.max(18,Math.round(c.width/18));x.font="bold "+size+"px sans-serif";x.fillStyle="rgba(255,255,255,0.75)";x.strokeStyle="rgba(0,0,0,0.5)";x.textAlign="right";var txt=val("name")||"© ToolMitra";x.strokeText(txt,c.width-16,c.height-16);x.fillText(txt,c.width-16,c.height-16);showDownload(await canvasBlob(c,"image/jpeg",0.92),"watermarked.jpg");
+var img=await tmImg();if(!img)return;var c=tmCanvas(img.naturalWidth,img.naturalHeight),x=c.getContext("2d");x.drawImage(img,0,0);var size=Math.max(18,Math.round(c.width/18));x.font="bold "+size+"px sans-serif";x.fillStyle="rgba(255,255,255,0.75)";x.strokeStyle="rgba(0,0,0,0.5)";x.textAlign="right";var txt=val("name")||"© AllFreeTools";x.strokeText(txt,c.width-16,c.height-16);x.fillText(txt,c.width-16,c.height-16);showDownload(await canvasBlob(c,"image/jpeg",0.92),"watermarked.jpg");
 };
 tools["image-crop"]=async function(){
 
@@ -714,7 +714,7 @@ tools["barcode-generator"]=async function(){
 var text=(val("name")||"12345").toUpperCase().replace(/[^A-Z0-9 \-.$/+%]/g,"");var PAT={"0":"nnnwwnwnn","1":"wnnwnnnnw","2":"nnwwnnnnw","3":"wnwwnnnnn","4":"nnnwwnnnw","5":"wnnwwnnnn","6":"nnwwwnnnn","7":"nnnwnnwnw","8":"wnnwnnwnn","9":"nnwwnnwnn","A":"wnnnnwnnw","B":"nnwnnwnnw","C":"wnwnnwnnn","D":"nnnnwwnnw","E":"wnnnwwnnn","F":"nnwnwwnnn","G":"nnnnnwwnw","H":"wnnnnwwnn","I":"nnwnnwwnn","J":"nnnnwwwnn","K":"wnnnnnnww","L":"nnwnnnnww","M":"wnwnnnnwn","N":"nnnnwnnww","O":"wnnnwnnwn","P":"nnwnwnnwn","Q":"nnnnnnwww","R":"wnnnnnwwn","S":"nnwnnnwwn","T":"nnnnwnwwn","U":"wwnnnnnnw","V":"nwwnnnnnw","W":"wwwnnnnnn","X":"nwnnwnnnw","Y":"wwnnwnnnn","Z":"nwwnwnnnn","-":"nwnnnnwnw",".":"wwnnnnwnn"," ":"nwwnnnwnn","*":"nwnnwnwnn"};var full="*"+text+"*";var c=document.createElement("canvas");c.width=full.length*16+20;c.height=110;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.fillStyle="#000";var px=10;for(var i=0;i<full.length;i++){var pat=PAT[full[i]]||PAT["0"];for(var j=0;j<9;j++){var w=pat[j]==="w"?3:1;if(j%2===0)x.fillRect(px,8,w,72);px+=w+1}px+=2}x.font="16px monospace";x.textAlign="center";x.fillText(text,c.width/2,100);var url=c.toDataURL("image/png");out('<img src="'+url+'" alt="barcode" style="background:#fff;padding:8px;border-radius:8px;max-width:100%"><br><a class="btn" href="'+url+'" download="barcode.png">⬇ Download</a>');
 };
 tools["name-generator"]=async function(){
-var boy=["Aarav","Vivaan","Aditya","Arjun","Kabir","Reyansh","Ayaan","Krishna","Ishaan","Rohan"];var girl=["Aadhya","Ananya","Diya","Ira","Myra","Sara","Kiara","Anika","Navya","Pari"];var biz=["ToolMitra","QuickKart","SewaHub","ApnaStore","KaamWala","DigitalDukaan","MitraMart","SuvidhaPoint"];var list=val("type")==="boy"?boy:val("type")==="girl"?girl:biz;out(TM.esc(list.join("\n")));
+var boy=["Aarav","Vivaan","Aditya","Arjun","Kabir","Reyansh","Ayaan","Krishna","Ishaan","Rohan"];var girl=["Aadhya","Ananya","Diya","Ira","Myra","Sara","Kiara","Anika","Navya","Pari"];var biz=["AllFreeTools","QuickKart","SewaHub","ApnaStore","KaamWala","DigitalDukaan","MitraMart","SuvidhaPoint"];var list=val("type")==="boy"?boy:val("type")==="girl"?girl:biz;out(TM.esc(list.join("\n")));
 };
 tools["countdown-timer"]=async function(){
 var d=new Date(val("dob"));if(!need(!isNaN(d),"Date chunein.","Date chunein."))return;var diff=d-new Date();var days=Math.ceil(diff/864e5);out(days>=0?"<b>"+TM.esc(val("name")||"Event")+"</b> me <b>"+days+" din</b> bache hain.":"Wo date beet chuki hai ("+Math.abs(days)+" din pehle).");
