@@ -397,6 +397,10 @@ document.addEventListener("DOMContentLoaded",function(){
     renderRecommended();
   }
   if(cards.length){
+    try{
+      var qp=new URLSearchParams(location.search).get("q");
+      if(qp && search){search.value=qp;}
+    }catch(e){}
     syncCategoryButtons();
     applyFilter(false);
   }

@@ -614,6 +614,30 @@ body.home-page footer .wrap{max-width:1460px}
   .tool-card p,.mini-card p{-webkit-line-clamp:2}
 }
 
+/* Inner tool page SEO content & FAQ */
+.seo-intro{color:var(--muted);font-size:16px;line-height:1.6;margin:8px 0 16px;max-width:78ch}
+.seo-content{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin:20px 0;box-shadow:var(--shadow-sm)}
+.seo-content h2{margin:0 0 10px;font-size:19px}
+.seo-content h2 + .faq-list{margin-top:10px}
+.seo-steps{margin:0 0 20px;padding-left:20px;line-height:1.65;color:var(--text)}
+.seo-steps li{margin:6px 0}
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.faq-item h3{margin:0 0 4px;font-size:15px;line-height:1.35}
+.faq-item p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.seo-content code,.seo-intro code{background:var(--surface-2);border:1px solid var(--border);border-radius:5px;padding:1px 5px;font-size:.9em;word-break:break-word}
+.footer-tools{width:100%;border-top:1px solid var(--border);padding-top:14px;margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;align-items:center}
+.footer-tools b{color:var(--text);margin-right:4px}
+.footer-tools a{color:var(--muted)}
+.footer-tools a:hover{color:var(--brand)}
+.notfound-results{margin-top:14px}
+main.wrap{overflow-wrap:break-word}
+.result,.toolbox{max-width:100%;overflow-x:auto}
+@media(max-width:640px){
+  .seo-content{padding:14px}
+  .seo-intro{font-size:15px}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .card,button,.cat-btn,.chip{transition:none}
