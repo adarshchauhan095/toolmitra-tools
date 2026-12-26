@@ -1,0 +1,154 @@
+# AllFreeTools
+
+> 172 free browser-based online tools for India covering PDF, Image, Calculator, Finance, Business, Text, Developer, Generator, Utility, and Fun tasks. No sign-up required. Tool inputs and files are processed locally in the user's browser without uploading them to an AllFreeTools server (select PDF and QR tools load open-source libraries such as pdf-lib, pdf.js, and qrcodejs from jsDelivr CDN). Available in English and Hindi with dark mode.
+
+Last checked: 26 Dec 2026. Financial, tax, loan, health, and legal draft tools are provided for informational and planning purposes only — verify final calculations, rules, and exam requirements with official notifications or a qualified professional. AllFreeTools is an independent utility site not affiliated with any government body.
+
+## Main Site & Full Index
+
+- [AllFreeTools Homepage](https://allfreetools.in/): Searchable directory of all 172 free browser tools, filterable by 10 categories, favourites, and recently used tools.
+- [Full XML Sitemap](https://allfreetools.in/sitemap.xml): Complete URL index of the main site, product/legal pages, and all 172 tool pages.
+
+## Main Categories (172 Tools)
+
+All categories are browsable from [https://allfreetools.in/](https://allfreetools.in/). Representative live tool pages by category:
+
+### PDF (10 tools)
+- [PDF to Word Converter](https://allfreetools.in/tools/pdf-to-word-converter/): Extract text from a PDF into a Word (.doc) file locally.
+- [Merge PDF](https://allfreetools.in/tools/merge-pdf/): Combine multiple PDF files into one in the browser.
+- [Compress PDF](https://allfreetools.in/tools/compress-pdf/): Attempt to reduce PDF file size locally by cleaning metadata.
+- [JPG to PDF](https://allfreetools.in/tools/jpg-to-pdf/): Convert JPG/PNG images into a PDF file.
+- [Images to PDF (Multi)](https://allfreetools.in/tools/images-to-pdf/): Combine multiple photos into a multi-page PDF.
+- [PDF Splitter](https://allfreetools.in/tools/pdf-splitter/): Extract selected page ranges into a new PDF.
+- [Rotate PDF Pages](https://allfreetools.in/tools/pdf-rotate/): Rotate PDF pages by 90, 180, or 270 degrees.
+- [Delete PDF Pages](https://allfreetools.in/tools/pdf-delete-pages/): Remove unwanted pages from a PDF.
+- [PDF Page Counter](https://allfreetools.in/tools/pdf-page-count/): Count the number of pages in a PDF.
+- [PDF to Text Extractor](https://allfreetools.in/tools/pdf-to-text/): Extract plain text from a PDF for copying.
+
+### Image (18 tools)
+- [Image Compressor](https://allfreetools.in/tools/image-compressor/): Reduce image file size by adjusting quality locally.
+- [Image Resizer](https://allfreetools.in/tools/image-resizer/): Resize photos to custom pixel dimensions.
+- [Resize Image to KB](https://allfreetools.in/tools/image-resize-kb/): Compress an image below a target KB size for online forms.
+- [SSC Photo & Signature Resizer](https://allfreetools.in/tools/ssc-photo-and-signature-resizer/): Resize photo (up to 50 KB) and signature (up to 20 KB) presets for SSC forms.
+- [Signature Resizer 20KB](https://allfreetools.in/tools/signature-resizer-20kb/): Resize a signature image under 20 KB for government forms.
+- [Passport Photo Maker](https://allfreetools.in/tools/passport-photo-maker/): Arrange 8 passport-size copies on a printable 4×6 sheet.
+- [Photo Background Color](https://allfreetools.in/tools/photo-background-color/): Add a solid background color behind transparent or white images.
+- [Image Crop (Center)](https://allfreetools.in/tools/image-crop/): Center-crop images to square, 4:3, or 16:9 aspect ratios.
+- [Image Watermark](https://allfreetools.in/tools/image-watermark/): Add a text watermark to an image.
+- [Image Blur / Pixelate](https://allfreetools.in/tools/image-blur-pixelate/): Blur or pixelate parts of an image locally.
+- [Favicon Generator](https://allfreetools.in/tools/favicon-generator/): Create 32×32 and 192×192 favicon images from a photo.
+- [Image Info / EXIF Viewer](https://allfreetools.in/tools/exif-viewer/): View basic image metadata such as size, dimensions, and type.
+
+### Calculator (36 tools)
+- [GST Calculator](https://allfreetools.in/tools/gst-calculator/): Add or remove GST with CGST/SGST breakdown.
+- [EMI Calculator](https://allfreetools.in/tools/emi-calculator/): Estimate monthly loan EMI, total interest, and total payment.
+- [SIP Calculator](https://allfreetools.in/tools/sip-calculator/): Estimate potential mutual fund SIP corpus over time.
+- [Income Tax Calculator India](https://allfreetools.in/tools/income-tax-calculator-india/): Compare estimated FY 2025-26 new and old tax regime figures.
+- [FD Calculator](https://allfreetools.in/tools/fd-calculator/): Estimate fixed deposit maturity amount and interest.
+- [Percentage Calculator](https://allfreetools.in/tools/percentage-calculator/): Calculate percentages for marks, discounts, and general math.
+- [Age Calculator](https://allfreetools.in/tools/age-calculator/): Calculate age in years, months, and days from date of birth.
+- [BMI Calculator](https://allfreetools.in/tools/bmi-calculator/): Compute body mass index and category from height and weight.
+- [CGPA to Percentage](https://allfreetools.in/tools/cgpa-to-percentage/): Convert CGPA to percentage using the ×9.5 formula.
+- [Unit Converter](https://allfreetools.in/tools/unit-converter-all/): Convert length, weight, temperature, and common everyday units.
+- [Discount Calculator](https://allfreetools.in/tools/discount-calculator/): Calculate final price and savings after a discount.
+- [Scientific Calculator](https://allfreetools.in/tools/scientific-calculator/): Perform powers, roots, logs, and trigonometric calculations.
+
+### Finance (15 tools)
+- [PPF Calculator](https://allfreetools.in/tools/ppf-calculator/): Estimate 15-year Public Provident Fund maturity.
+- [EPF Calculator](https://allfreetools.in/tools/epf-calculator/): Estimate Employees' Provident Fund accumulation until retirement.
+- [NPS Calculator](https://allfreetools.in/tools/nps-calculator/): Estimate National Pension System corpus and monthly pension.
+- [RD Calculator](https://allfreetools.in/tools/rd-calculator/): Estimate Recurring Deposit maturity amount.
+- [Gratuity Calculator](https://allfreetools.in/tools/gratuity-calculator/): Estimate gratuity payout based on salary and tenure.
+- [HRA Exemption Calculator](https://allfreetools.in/tools/hra-exemption-calculator/): Estimate House Rent Allowance tax exemption.
+- [TDS Calculator](https://allfreetools.in/tools/tds-calculator/): Estimate Tax Deducted at Source on payments.
+- [Salary Breakup Calculator](https://allfreetools.in/tools/salary-breakup-calculator/): Estimate basic, HRA, PF, and in-hand salary from CTC.
+- [CTC to In-Hand Calculator](https://allfreetools.in/tools/ctc-to-inhand-calculator/): Estimate monthly take-home pay from annual CTC.
+- [Home Loan EMI Calculator](https://allfreetools.in/tools/home-loan-emi-calculator/): Calculate home loan EMI and impact of prepayments.
+- [Sukanya Samriddhi Calculator](https://allfreetools.in/tools/sukanya-samriddhi-calculator/): Estimate Sukanya Samriddhi Yojana maturity value.
+- [Stamp Duty Calculator](https://allfreetools.in/tools/stamp-duty-calculator/): Estimate property stamp duty and registration costs.
+
+### Business (9 tools)
+- [GST Invoice Generator](https://allfreetools.in/tools/gst-invoice-generator/): Create and print/save GST invoices as PDF locally.
+- [Rent Receipt Generator (HRA)](https://allfreetools.in/tools/rent-receipt-generator-hra/): Generate printable rent receipts for HRA claims.
+- [UPI QR Code Generator](https://allfreetools.in/tools/upi-qr-code-generator/): Generate a QR code for a UPI ID.
+- [QR Code Generator](https://allfreetools.in/tools/qr-code-generator/): Generate QR codes for any link or text.
+- [WhatsApp Link Generator](https://allfreetools.in/tools/whatsapp-link-generator/): Create a direct WhatsApp chat link for a phone number.
+- [Quotation Generator](https://allfreetools.in/tools/quotation-generator/): Create and print/save customer quotations.
+- [Visiting Card Generator](https://allfreetools.in/tools/visiting-card-generator/): Build a simple printable visiting/business card.
+- [Offer Letter Generator](https://allfreetools.in/tools/offer-letter-generator/): Draft a simple employee offer letter.
+- [Barcode Generator (Code 39)](https://allfreetools.in/tools/barcode-generator/): Create Code 39 barcodes for products or labels.
+
+### Text (18 tools)
+- [Word Counter](https://allfreetools.in/tools/word-counter/): Count words, characters, sentences, and reading time.
+- [Character Counter](https://allfreetools.in/tools/character-counter/): Count characters, words, lines, and bytes.
+- [Case Converter](https://allfreetools.in/tools/case-converter/): Convert text between UPPERCASE, lowercase, and Title Case.
+- [Number to Words](https://allfreetools.in/tools/number-to-words/): Convert amounts into words using the Indian Lakh/Crore system.
+- [Find and Replace](https://allfreetools.in/tools/find-and-replace/): Find and replace text occurrences locally.
+- [Remove Duplicate Lines](https://allfreetools.in/tools/remove-duplicate-lines/): Deduplicate repeated lines in text.
+- [Sort Lines A-Z](https://allfreetools.in/tools/sort-lines/): Sort lines alphabetically or by length.
+- [Remove Extra Spaces](https://allfreetools.in/tools/remove-extra-spaces/): Clean extra spaces and blank lines from text.
+- [Fancy Text Generator](https://allfreetools.in/tools/fancy-text-generator/): Generate styled Unicode text for bios and posts.
+
+### Developer (29 tools)
+- [JSON Formatter](https://allfreetools.in/tools/json-formatter/): Format and validate JSON locally.
+- [Base64 Encode / Decode](https://allfreetools.in/tools/base64-encode-decode/): Encode text to Base64 or decode Base64 to text.
+- [Strong Password Generator](https://allfreetools.in/tools/password-generator/): Generate random passwords locally in the browser.
+- [JWT Decoder](https://allfreetools.in/tools/jwt-decoder/): Inspect JWT header and payload (does not verify signatures).
+- [Regex Tester](https://allfreetools.in/tools/regex-tester/): Test regular expressions and view matches live.
+- [CSV to JSON Converter](https://allfreetools.in/tools/csv-to-json/): Convert CSV data into JSON.
+- [JSON to CSV Converter](https://allfreetools.in/tools/json-to-csv/): Convert JSON arrays into CSV text/files.
+- [XML Formatter](https://allfreetools.in/tools/xml-formatter/): Pretty-print XML with indentation.
+- [SQL Formatter](https://allfreetools.in/tools/sql-formatter/): Format SQL queries for readability.
+- [Text Diff Checker](https://allfreetools.in/tools/diff-checker/): Compare two texts line by line.
+- [Hash Generator (SHA)](https://allfreetools.in/tools/hash-generator/): Compute SHA-1, SHA-256, and SHA-512 hashes.
+- [URL Encoder / Decoder](https://allfreetools.in/tools/url-encoder-decoder/): Encode or decode URL strings safely.
+
+### Generator (14 tools)
+- [Resume Builder](https://allfreetools.in/tools/resume-builder/): Build a clean resume and print or save as PDF.
+- [Biodata Generator](https://allfreetools.in/tools/biodata-generator/): Create a marriage or job biodata layout.
+- [Certificate Generator](https://allfreetools.in/tools/certificate-generator/): Generate simple certificates for courses or events.
+- [ID Card Generator](https://allfreetools.in/tools/id-card-generator/): Create basic school or office ID cards.
+- [Leave Application Generator](https://allfreetools.in/tools/leave-application-generator/): Draft leave applications for school or office.
+- [Resignation Letter Generator](https://allfreetools.in/tools/resignation-letter-generator/): Draft a resignation letter.
+- [Rent Agreement Draft](https://allfreetools.in/tools/rent-agreement-draft/): Create a basic rental agreement draft.
+- [Affidavit Draft Generator](https://allfreetools.in/tools/affidavit-draft-generator/): Create a basic affidavit draft.
+- [Hashtag Generator](https://allfreetools.in/tools/hashtag-generator/): Generate hashtag ideas for social media posts.
+
+### Utility (18 tools)
+- [IFSC Code Validator](https://allfreetools.in/tools/ifsc-validator/): Check Indian bank IFSC code format.
+- [PAN Card Format Checker](https://allfreetools.in/tools/pan-validator/): Check PAN number format locally (not saved).
+- [Aadhaar Format Checker](https://allfreetools.in/tools/aadhaar-format-checker/): Check Aadhaar number format and checksum locally (not saved).
+- [GSTIN Validator](https://allfreetools.in/tools/gstin-validator/): Check GSTIN format and checksum locally.
+- [Password Strength Checker](https://allfreetools.in/tools/password-strength-checker/): Estimate password strength locally without sending it anywhere.
+- [India Holidays 2027](https://allfreetools.in/tools/india-holidays-2027/): View major Indian holidays for 2027.
+- [Stopwatch & Timer](https://allfreetools.in/tools/stopwatch-timer/): Run a simple browser stopwatch.
+- [World Clock](https://allfreetools.in/tools/world-clock/): Check current time across major world cities.
+- [Calorie Calculator](https://allfreetools.in/tools/calorie-calculator/): Estimate daily BMR/TDEE calorie needs.
+
+### Fun (5 tools)
+- [Dice Roller](https://allfreetools.in/tools/dice-roller/): Roll 1 to 6 virtual dice.
+- [Coin Flip](https://allfreetools.in/tools/coin-flip/): Flip a virtual coin (heads or tails).
+- [Decision Maker](https://allfreetools.in/tools/decision-wheel/): Pick randomly from a custom list of options.
+- [Love Calculator](https://allfreetools.in/tools/love-calculator/): Entertainment-only name compatibility checker.
+- [Name Numerology](https://allfreetools.in/tools/numerology-calculator/): Entertainment-only name number calculator.
+
+## Special Tools Network
+
+Focused companion sites on `allfreetools.in` subdomains:
+
+- [ExamFileFit](https://exam.allfreetools.in/): Exam photo and signature resizer for Indian government exams (UPSC, SSC, IBPS/SBI, RRB).
+- [RentDoc India](https://rent.allfreetools.in/): HRA rent receipts and rental agreement tools.
+- [ProfitPriceLab](https://seller.allfreetools.in/): Amazon, Flipkart, and Meesho seller profit calculator.
+- [QuoteBillDesk](https://docs.allfreetools.in/): GST invoice and quotation generator.
+- [DataMeld Tools](https://dev.allfreetools.in/): JSON, CSV, and cron developer tools.
+- [PostPolish Studio](https://creator.allfreetools.in/): Carousel and screenshot tools for creators.
+- [OrderChatDesk](https://shop.allfreetools.in/): WhatsApp order tracker.
+- [MeetingActionDesk](https://meeting.allfreetools.in/): Convert meeting notes into action items.
+
+## Product & Legal Pages
+
+- [Pricing / Pro Plan](https://allfreetools.in/pricing/): All 172 tools are free (₹0). Planned Pro tier (₹99/mo or ₹499/yr) for ad-free use, batch processing (50 files), and 100 MB limit; payment is coming soon (no live checkout yet).
+- [About](https://allfreetools.in/about/): Overview of AllFreeTools, privacy-first browser architecture, category breakdown, and independent maintainer.
+- [Contact](https://allfreetools.in/contact/): Email contact (`akchauhan095@gmail.com`) for bug reports, calculator corrections, and tool requests.
+- [Privacy Policy](https://allfreetools.in/privacy/): Local-only file processing, `localStorage` preferences, hosting/CDN logs, and Google AdSense cookie disclosures.
+- [Terms of Service](https://allfreetools.in/terms/): "As is" usage terms, informational/calculator disclaimers, acceptable use, and limitation of liability.
