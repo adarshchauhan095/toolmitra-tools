@@ -26,6 +26,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AllFreeTools", "alternateName": "AllFreeTools India", "url": "https://allfreetools.in/", "description": "172+ free online tools India ke liye: photo ka size kam karein, SSC photo resizer, PDF merge, GST kaise nikalein, EMI calculator aur UPI QR. No sign-up.", "inLanguage": ["en", "hi"], "potentialAction": {"@type": "SearchAction", "target": {"@type": "EntryPoint", "urlTemplate": "https://allfreetools.in/?q={search_term_string}"}, "query-input": "required name=search_term_string"}}</script>
 </head>
 <body class="home-page">
+<a class="skip-link" href="#main-content" data-hi="मुख्य सामग्री पर जाएँ">Skip to main content</a>
 <header class="top"><div class="top-in">
   <a class="logo" href="./"><span aria-hidden="true">🛠️</span> AllFree<span>Tools</span></a>
   <nav class="main" aria-label="Primary">
@@ -63,7 +64,7 @@
   </aside>
 
   <!-- CENTER PANEL: Compact hero, sticky search + mobile chips, filter bar, grids -->
-  <main class="center-col">
+  <main class="center-col" id="main-content" tabindex="-1">
     <section class="hero-compact">
       <div class="hero-row">
         <h1 data-hi="सभी फ़्री टूल, एक ही जगह">Sab Free Tools, Ek Hi Jagah</h1>
@@ -75,6 +76,7 @@
     <div class="search-dock">
       <div class="search-dock-desktop-bg">
         <div class="searchbar">
+          <label class="sr-only" for="toolSearch" data-hi="टूल खोजें">Search tools</label>
           <span class="s-ico" aria-hidden="true">🔍</span>
           <input id="toolSearch" type="search" placeholder="Tool dhundein… GST, photo, PDF, EMI" data-ph-hi="टूल ढूंढें… GST, फ़ोटो, PDF, EMI" aria-label="Search tools" autocomplete="off">
           <span class="search-kbd" aria-hidden="true">/</span>
