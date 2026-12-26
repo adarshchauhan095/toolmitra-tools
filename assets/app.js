@@ -111,20 +111,48 @@ document.addEventListener("DOMContentLoaded",function(){
   }
   syncFavButtons();
 
-  // Recent tools: [{slug,ts}] in localStorage (sirf is browser me, server par nahi)
+  // Recent tools: tm-recent ([{slug,ts}]) + tm-usage ({slug:count}) in localStorage (sirf is browser me, server par nahi)
+  // Migration policy: legacy tm-recent entries without a valid positive count in tm-usage are treated as count=1
+  // so they never falsely qualify for the >=2 Recently Used threshold; visiting that tool again increments 1 -> 2.
+  var RECENT_MIN_USES = 2;
+  var hasOwn = Object.prototype.hasOwnProperty;
   var slug=document.body.dataset.tool;
   function loadRecent(){
     var rec=[];try{rec=JSON.parse(localStorage.getItem("tm-recent")||"[]")}catch(e){}
     if(!Array.isArray(rec)) return [];
-    return rec.map(function(x){return typeof x==="string"?{slug:x,ts:0}:x}).filter(function(x){return x&&x.slug});
+    return rec.map(function(x){return typeof x==="string"?{slug:x,ts:0}:x}).filter(function(x){return x&&typeof x.slug==="string"&&x.slug});
+  }
+  function loadUsage(){
+    var raw=null;try{raw=JSON.parse(localStorage.getItem("tm-usage")||"{}")}catch(e){}
+    var out={};
+    if(!raw || typeof raw!=="object" || Array.isArray(raw)) return out;
+    Object.keys(raw).forEach(function(k){
+      var n=Number(raw[k]);
+      if(k && isFinite(n) && n>=1) out[k]=Math.floor(n);
+    });
+    return out;
+  }
+  function migrateRecentUsage(rec, usage){
+    var changed=false;
+    rec.forEach(function(x){
+      if(x && x.slug && (!hasOwn.call(usage, x.slug) || usage[x.slug]<1)){
+        usage[x.slug]=1;
+        changed=true;
+      }
+    });
+    if(changed){
+      try{localStorage.setItem("tm-usage",JSON.stringify(usage))}catch(e){}
+    }
+    return usage;
   }
   if(slug){
-    var rec=loadRecent().filter(function(x){return x.slug!==slug});
+    var rec=loadRecent();
+    var usage=migrateRecentUsage(rec, loadUsage());
+    rec=rec.filter(function(x){return x.slug!==slug});
     rec.unshift({slug:slug,ts:Date.now()});
-    localStorage.setItem("tm-recent",JSON.stringify(rec.slice(0,12)));
-    var usage={};try{usage=JSON.parse(localStorage.getItem("tm-usage")||"{}")}catch(e){}
-    usage[slug]=(usage[slug]||0)+1;
-    localStorage.setItem("tm-usage",JSON.stringify(usage));
+    try{localStorage.setItem("tm-recent",JSON.stringify(rec.slice(0,12)))}catch(e){}
+    usage[slug]=(hasOwn.call(usage,slug)?usage[slug]:0)+1;
+    try{localStorage.setItem("tm-usage",JSON.stringify(usage))}catch(e){}
   }
 
   // Homepage filtering + sections
@@ -170,21 +198,50 @@ document.addEventListener("DOMContentLoaded",function(){
   }
 
   var recentItems=[];
+  var hasRecentUsage=false;
+  // Manual collapse is intentionally session-only (not persisted) so reload returns to expanded once qualified.
+  var recentCollapsed=false;
   function renderRecent(){
-    recentItems = loadRecent().filter(function(x){return bySlug[x.slug]}).slice(0,6);
+    var rec=loadRecent();
+    var usage=migrateRecentUsage(rec, loadUsage());
+    var seen={};
+    var qualified=[];
+    hasRecentUsage=false;
+
+    rec.forEach(function(x){
+      if(!bySlug[x.slug] || seen[x.slug]) return;
+      seen[x.slug]=true;
+      var count=hasOwn.call(usage,x.slug)?usage[x.slug]:1;
+      if(count>=1) hasRecentUsage=true;
+      if(count>=RECENT_MIN_USES) qualified.push(x.slug);
+    });
+    // Also include any known tool tracked in tm-usage even if it aged past the 12-item tm-recent cap
+    Object.keys(usage).forEach(function(k){
+      if(!bySlug[k] || seen[k]) return;
+      if(usage[k]>=1) hasRecentUsage=true;
+      if(usage[k]>=RECENT_MIN_USES) qualified.push(k);
+    });
+
+    recentItems = qualified.slice(0,6);
     if(!recentGrid) return;
     recentGrid.innerHTML="";
-    recentItems.forEach(function(x){recentGrid.appendChild(makeMiniCard(bySlug[x.slug]))});
+    recentItems.forEach(function(s){recentGrid.appendChild(makeMiniCard(bySlug[s]))});
     applyRecentCollapsed();
   }
   function applyRecentCollapsed(){
     if(!recentGrid || !recentToggle) return;
-    var collapsed = localStorage.getItem("tm-recent-collapsed")==="1";
-    recentGrid.hidden = collapsed;
-    recentToggle.textContent = collapsed
+    if(recentItems.length===0){
+      recentGrid.hidden = true;
+      recentToggle.hidden = true;
+      recentToggle.setAttribute("aria-expanded", "false");
+      return;
+    }
+    recentToggle.hidden = false;
+    recentGrid.hidden = recentCollapsed;
+    recentToggle.textContent = recentCollapsed
       ? (lang==="hi" ? "दिखाएँ" : "Expand")
       : (lang==="hi" ? "छुपाएँ" : "Collapse");
-    recentToggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
+    recentToggle.setAttribute("aria-expanded", recentCollapsed ? "false" : "true");
   }
   function renderRecommended(){
     if(!recoGrid || !catalog.length) return;
@@ -238,8 +295,9 @@ document.addEventListener("DOMContentLoaded",function(){
       if(ok) shown++;
     });
 
-    // Strict rule: Recent & Recommended ONLY show when All category AND empty search
-    if(recentSec) recentSec.hidden = isFiltered || recentItems.length===0;
+    // Strict rule: Recent & Recommended ONLY show when All category AND empty search.
+    // Recent stays completely hidden if user has never used any tool.
+    if(recentSec) recentSec.hidden = isFiltered || !hasRecentUsage;
     if(recoSec) recoSec.hidden = isFiltered || !recoGrid || !recoGrid.children.length;
 
     // Result count & tags
@@ -358,14 +416,17 @@ document.addEventListener("DOMContentLoaded",function(){
   if(clearFilterBtn) clearFilterBtn.addEventListener("click",resetFilters);
   if(emptyClearBtn) emptyClearBtn.addEventListener("click",resetFilters);
 
-  // Recent collapse + clear controls
+  // Recent collapse (session-only) + clear controls
   if(recentToggle) recentToggle.addEventListener("click",function(){
-    var collapsed = localStorage.getItem("tm-recent-collapsed")==="1";
-    localStorage.setItem("tm-recent-collapsed", collapsed ? "0" : "1");
+    if(recentItems.length===0) return;
+    recentCollapsed = !recentCollapsed;
     applyRecentCollapsed();
   });
   if(recentClear) recentClear.addEventListener("click",function(){
     localStorage.removeItem("tm-recent");
+    localStorage.removeItem("tm-usage");
+    localStorage.removeItem("tm-recent-collapsed");
+    recentCollapsed=false;
     renderRecent();
     renderRecommended();
     applyFilter(false);
